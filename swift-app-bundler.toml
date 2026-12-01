@@ -1,0 +1,7 @@
+# How swift-app-bundler puts the app together: swift-app-bundler build
+name = "Storage Manager"
+product = "StorageManager"
+info_plist = "Info.plist"
+resources = "Resources"
+icon = "assets/AppIcon.png"       # the legacy app's icon: a ring of three pieces on blue
+entitlements = "App.entitlements"

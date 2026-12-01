@@ -1,0 +1,71 @@
+/* Sidebar */
+"page.overview" = "Overview";
+"page.folders" = "Folders";
+"page.largeFiles" = "Large Files";
+"page.duplicates" = "Duplicates";
+
+/* Overview */
+"overview.other" = "Other";
+"overview.biggestFolders" = "Biggest Folders";
+"overview.tidy" = "Room to Tidy Up";
+"overview.freeableByDuplicates" = "Space in Duplicate Copies";
+
+/* Pages */
+"scan.running" = "Measuring your home folder…";
+"folders.up" = "Up";
+"file.name" = "Name";
+"file.folder" = "Folder";
+"file.size" = "Size";
+"file.showInFinder" = "Show in Finder";
+"largeFiles.none" = "No files of this size";
+"duplicates.copies %lld" = "%lld copies";
+"duplicates.none" = "No duplicates";
+"duplicates.searching" = "Comparing files…";
+
+/* Sidebar foot, search, large files */
+"sidebar.makeRoom" = "Make Room";
+"page.overview.help" = "How full the disk is and which folders take the most space.";
+"page.folders.help" = "Your home folder as rings. Click a ring or a row to go inside.";
+"page.largeFiles.help" = "Files from the chosen size up. Double-click shows a file in Finder.";
+"page.duplicates.help" = "Files with the same content. Nothing is deleted.";
+"scan.measuring" = "Measuring…";
+"scan.measuredAt %@" = "Measured at %@";
+"scan.again" = "Measure Again";
+"search.title" = "Search";
+"search.prompt" = "Search folders and files";
+"search.folders" = "Folders";
+"search.files" = "Files";
+"overview.availableOf %@ %@" = "%1$@ available of %2$@";
+"overview.lowSpace" = "Space is running low.";
+"file.share" = "Share";
+"largeFiles.summary %lld %@" = "^[%lld file](inflect: true) · %@ in total";
+"largeFiles.atLeast" = "Minimum Size";
+"largeFiles.from %@" = "From %@";
+
+/* Clean up */
+"page.cleanup" = "Clean Up";
+"page.cleanup.help" = "Caches and build files that apps make again on their own. Everything goes to the Trash.";
+"scan.updating %@" = "As of %@ · measuring…";
+"cleanup.measuring" = "Looking for what can go…";
+"cleanup.intro" = "Apps make these again when they need them. Ticked items go to the Trash; you can put them back.";
+"cleanup.appCaches" = "App Caches";
+"cleanup.appCaches.detail" = "Stored data of apps that are not running. macOS’s own caches stay.";
+"cleanup.xcodeBuilds" = "Xcode Build Files";
+"cleanup.xcodeBuilds.detail" = "Xcode makes them again with the next build.";
+"cleanup.packageCaches" = "Package Caches";
+"cleanup.packageCaches.detail" = "Homebrew, npm and pip download packages again when needed.";
+"cleanup.installers" = "Installers in Downloads";
+"cleanup.installers.detail" = "Disk images and packages. Check that the apps are installed first.";
+"cleanup.moveToTrash %@" = "Move to Trash (%@)";
+"cleanup.moved %@" = "%@ moved to the Trash";
+"cleanup.freeAfterEmptying" = "The space is free once the Trash is emptied.";
+"cleanup.putBack" = "Put Back";
+"cleanup.more" = "More";
+"cleanup.trash" = "Trash";
+"cleanup.emptyTrash" = "Empty Trash…";
+"cleanup.emptyTrash.ask" = "Empty the Trash?";
+"cleanup.simulators" = "Unavailable Simulators";
+"cleanup.simulators.detail %lld" = "^[%lld simulator](inflect: true) whose iOS version is no longer installed.";
+"cleanup.simulators.ask" = "Remove the unavailable simulators?";
+"cleanup.remove" = "Remove…";
+"cleanup.cannotUndo" = "This cannot be undone.";

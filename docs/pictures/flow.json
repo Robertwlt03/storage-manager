@@ -1,0 +1,5 @@
+{"kind": "flow", "items": [
+  {"glyph": "folders", "title": "One walk", "text": "fts walks the home folder once; folders get their size on disk, like du."},
+  {"glyph": "search", "title": "Big files", "text": "Files of 10 MB or more are kept; smaller ones only count in their folder."},
+  {"glyph": "shield", "title": "Leave out", "text": "Copies in a Library or a build folder never become duplicates."},
+  {"glyph": "duplicates", "title": "Compare", "text": "Same size, first megabyte, full read: very few files are read whole."}]}

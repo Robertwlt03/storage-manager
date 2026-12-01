@@ -1,0 +1,24 @@
+{
+  "originHash" : "62da79674e2d01ce0d71131e792164796754571b1828fea25c02d92662e55ab3",
+  "pins" : [
+    {
+      "identity" : "file-tree-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Robertwlt03/file-tree-kit",
+      "state" : {
+        "revision" : "3dff77d85740e400410dc644841004a74f9e859d",
+        "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "swiftui-sunburst",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Robertwlt03/swiftui-sunburst",
+      "state" : {
+        "revision" : "44758cf2b0d30c5695ec5ba353a67a656c5e5990",
+        "version" : "0.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}

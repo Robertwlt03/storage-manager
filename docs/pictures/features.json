@@ -1,0 +1,5 @@
+{"kind": "grid", "columns": 2, "items": [
+  {"glyph": "overview", "title": "Overview", "text": "How full the disk is, the biggest folders, and what removing copies would free."},
+  {"glyph": "folders", "title": "Folders", "text": "Your home folder as rings; click a ring or a row to go deeper."},
+  {"glyph": "search", "title": "Large files", "text": "Every file of 10 MB or more, biggest first, one click from Finder."},
+  {"glyph": "duplicates", "title": "Duplicates", "text": "Files with the same content, without the copies apps and builds own."}]}

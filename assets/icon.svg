@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168">
+<title>Storage Manager</title>
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5AA9FF"/><stop offset="1" stop-color="#0A6CF0"/></linearGradient></defs>
+<rect width="168" height="168" rx="37.8" fill="url(#tile)"/>
+<g fill="none"><circle cx="84" cy="84" r="44.85" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="19.6"/><circle cx="84" cy="84" r="44.85" stroke="#FFFFFF" stroke-opacity="1" stroke-width="19.6" stroke-dasharray="129.63 281.80" stroke-dashoffset="0.00" transform="rotate(-90 84 84)"/><circle cx="84" cy="84" r="44.85" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="19.6" stroke-dasharray="64.81 281.80" stroke-dashoffset="-132.45" transform="rotate(-90 84 84)"/><circle cx="84" cy="84" r="44.85" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="19.6" stroke-dasharray="36.63 281.80" stroke-dashoffset="-200.08" transform="rotate(-90 84 84)"/></g>
+</svg>
