@@ -6,10 +6,12 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-05
 
 ### Added
 
+- Install, update and remove the app with Homebrew: `brew install --cask
+  robertwlt03/tap/storage-manager`. Each tag publishes the disk image as a GitHub release.
 - Clean Up offers Xcode's device support files and the logs of apps, both unticked, and counts
   the caches of Yarn, CocoaPods, Composer, Swift packages and Gradle as package caches.
 
@@ -43,6 +45,7 @@ All notable changes to this project are listed here. The format follows
 - The app icon of the earlier Storage Manager: a ring of three pieces, in the blue all project
   icons share.
 
+[0.2.0]: https://github.com/Robertwlt03/storage-manager/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Robertwlt03/storage-manager/releases/tag/v0.1.0
 
 <p align="center">
