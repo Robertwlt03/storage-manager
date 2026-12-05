@@ -82,7 +82,9 @@ nonisolated struct Scan: Sendable {
 nonisolated private struct TreeBuilder {
     private var openFolders: [Folder]
     private var files: [FileInfo] = []
-    private var seenLinks: Set<String> = []
+    /// Device and file number of every file with more than one link; hard links to one file
+    /// share both. Two numbers instead of a string: nothing to allocate per file.
+    private var seenLinks: Set<SIMD2<UInt64>> = []
 
     init(root: String) { openFolders = [Folder(path: root)] }
 
@@ -112,7 +114,9 @@ nonisolated private struct TreeBuilder {
     }
 
     private mutating func isFirstLink(_ status: stat) -> Bool {
-        status.st_nlink < 2 || seenLinks.insert("\(status.st_dev)-\(status.st_ino)").inserted
+        status.st_nlink < 2
+            || seenLinks.insert(SIMD2(UInt64(UInt32(bitPattern: status.st_dev)), status.st_ino))
+                .inserted
     }
 
     private mutating func addFile(_ status: stat, path: () -> String) {

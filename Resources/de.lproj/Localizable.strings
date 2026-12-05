@@ -53,7 +53,11 @@
 "cleanup.xcodeBuilds" = "Zwischendateien von Xcode";
 "cleanup.xcodeBuilds.detail" = "Xcode legt sie beim nächsten Build neu an.";
 "cleanup.packageCaches" = "Paket-Caches";
-"cleanup.packageCaches.detail" = "Homebrew, npm und pip laden Pakete bei Bedarf neu.";
+"cleanup.deviceSupport" = "Gerätedaten von Xcode";
+"cleanup.deviceSupport.detail" = "Von Geräten kopiert, um Apps darauf zu testen. Xcode kopiert sie neu, sobald ein Gerät angeschlossen ist; das dauert einige Minuten.";
+"cleanup.packageCaches.detail" = "Homebrew, npm, pip, Yarn, CocoaPods, Composer, SwiftPM und Gradle laden Pakete bei Bedarf neu.";
+"cleanup.logs" = "Protokolle";
+"cleanup.logs.detail" = "Aufzeichnungen, die Apps beim Laufen schreiben. Apps beginnen neue; alte helfen nur bei der Fehlersuche.";
 "cleanup.installers" = "Installer in Downloads";
 "cleanup.installers.detail" = "Disk-Images und Pakete. Prüfe vorher, ob die Apps installiert sind.";
 "cleanup.moveToTrash %@" = "In den Papierkorb legen (%@)";

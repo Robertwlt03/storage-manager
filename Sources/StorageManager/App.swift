@@ -40,12 +40,16 @@ enum Page: String, Identifiable {
 }
 
 struct RootView: View {
+    private static let launchQuery = UserDefaults.standard.string(forKey: "search") ?? ""
     let model: Model
     @State private var page: Page? =
         UserDefaults.standard.string(forKey: "pane").flatMap(Page.init) ?? .overview
     /// The folder the Folders page shows; nil for the home folder.
     @State private var openPath: String?
-    @State private var query = UserDefaults.standard.string(forKey: "search") ?? ""
+    @State private var query = Self.launchQuery
+    /// The query once typing pauses: a search over every folder takes tens of milliseconds, too
+    /// long for each key.
+    @State private var settledQuery = Self.launchQuery
 
     var body: some View {
         NavigationSplitView {
@@ -57,21 +61,29 @@ struct RootView: View {
             .navigationSplitViewColumnWidth(min: 180, ideal: 210)
         } detail: {
             if let scan = model.scan {
-                detail(scan).navigationTitle(query.isEmpty ? page?.title ?? "" : "search.title")
+                detail(scan).navigationTitle(isSearching ? "search.title" : page?.title ?? "")
             } else {
                 ProgressView("scan.running")
             }
         }
         .searchable(text: $query, placement: .toolbar, prompt: Text("search.prompt"))
+        .task(id: query) {
+            if !query.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }
+            // A newer key cancels the wait and starts its own.
+            if !Task.isCancelled { settledQuery = query }
+        }
     }
+
+    /// Cleared text leaves the search at once; new text shows results once typing pauses.
+    private var isSearching: Bool { !query.isEmpty && !settledQuery.isEmpty }
 
     private func sidebarRow(_ page: Page) -> some View {
         Label(page.title, systemImage: page.symbol).help(page.help)
     }
 
     @ViewBuilder private func detail(_ scan: Scan) -> some View {
-        if !query.isEmpty {
-            SearchPage(scan: scan, query: query, openFolder: open)
+        if isSearching {
+            SearchPage(scan: scan, query: settledQuery, openFolder: open)
         } else {
             switch page ?? .overview {
             case .overview:

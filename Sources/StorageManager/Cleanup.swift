@@ -2,19 +2,28 @@ import FileTreeKit
 import Foundation
 
 /// A kind of thing the Clean Up page offers: what apps and tools make again on their own, plus
-/// installers, which wait for the user's tick.
+/// what waits for the user's tick.
 nonisolated enum CleanupKind: String, CaseIterable, Sendable {
-    case appCaches, xcodeBuilds, packageCaches, installers
+    case appCaches, xcodeBuilds, deviceSupport, packageCaches, logs, installers
 
-    /// Installers may be kept on purpose; everything else is made again when needed.
-    var isPreselected: Bool { self != .installers }
+    /// Device support takes minutes to copy again, logs may hold the trace of a problem, and
+    /// installers may be kept on purpose; everything else is made again when needed.
+    var isPreselected: Bool { ![.deviceSupport, .logs, .installers].contains(self) }
 
     /// The only folders this kind takes items from, relative to the home folder.
     var folders: [String] {
         switch self {
         case .appCaches: ["Library/Caches"]
         case .xcodeBuilds: ["Library/Developer/Xcode/DerivedData"]
-        case .packageCaches: ["Library/Caches/Homebrew", "Library/Caches/pip", ".npm/_cacache"]
+        case .deviceSupport:
+            ["iOS", "watchOS", "tvOS", "visionOS"]
+                .map { system in
+                    "Library/Developer/Xcode/\(system) DeviceSupport"
+                }
+        case .packageCaches:
+            Cleanup.packageCacheNames.map { name in "Library/Caches/" + name }
+                + [".npm/_cacache", ".gradle/caches"]
+        case .logs: ["Library/Logs"]
         case .installers: ["Downloads"]
         }
     }
@@ -43,8 +52,12 @@ nonisolated struct MovedItem: Sendable {
 /// Finds what can go and moves it to the Trash. `moveToTrash` is the only way anything leaves
 /// its place, and it never deletes.
 nonisolated enum Cleanup {
-    /// Counted by the package kind instead.
-    private static let keptCaches: Set<String> = ["Homebrew", "pip"]
+    /// Package managers' folders in `Library/Caches`, counted by the package kind instead.
+    /// Not pnpm: its store shares its files with every project as hard links, so moving it
+    /// frees almost nothing.
+    static let packageCacheNames: Set<String> = [
+        "Homebrew", "pip", "Yarn", "CocoaPods", "composer", "org.swift.swiftpm",
+    ]
     private static let installerExtensions: Set<String> = ["dmg", "pkg"]
 
     /// Measures every kind below `home`; caches named like an app in `running` stay.
@@ -112,11 +125,14 @@ nonisolated enum Cleanup {
         switch kind {
         // macOS's own services use their caches all the time.
         case .appCaches:
+            // APFS ignores case, so "yarn" is the package kind's "Yarn" folder too.
             return !name.hasPrefix("com.apple.") && !running.contains(name)
-                && !keptCaches.contains(name)
+                && !packageCacheNames.contains { cache in
+                    cache.caseInsensitiveCompare(name) == .orderedSame
+                }
         case .installers:
             return installerExtensions.contains(item.pathExtension.lowercased())
-        case .xcodeBuilds, .packageCaches:
+        case .xcodeBuilds, .deviceSupport, .packageCaches, .logs:
             return true
         }
     }

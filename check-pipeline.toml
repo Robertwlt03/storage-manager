@@ -7,7 +7,7 @@ steps = [
 ]
 
 [language]
-terms = ["macos", "swiftui", "fts", "du", "sunburst", "demo"]
+terms = ["macos", "swiftui", "fts", "du", "sunburst", "demo", "pnpm"]
 
 [commands.format]
 title = "Formatting (swift format)"

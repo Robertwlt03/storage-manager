@@ -6,6 +6,21 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Clean Up offers Xcode's device support files and the logs of apps, both unticked, and counts
+  the caches of Yarn, CocoaPods, Composer, Swift packages and Gradle as package caches.
+
+### Changed
+
+- After moving items to the Trash or putting them back, only the free space is measured again
+  and moved files leave Large Files and Duplicates; the folders are walked again only once
+  emptying the Trash or removing simulators freed space.
+- Search shows its results once typing pauses instead of after every key.
+- The walk tells hard links apart without a string per file.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

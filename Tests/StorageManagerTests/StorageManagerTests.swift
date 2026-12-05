@@ -70,8 +70,11 @@ struct StorageManagerTests {
         for path in [
             "/Library/Caches/com.example.app/data", "/Library/Caches/com.apple.Safari/data",
             "/Library/Caches/com.example.running/data", "/Library/Caches/Homebrew/package",
-            "/Library/Developer/Xcode/DerivedData/App-abc/x", "/Downloads/App.dmg",
-            "/Downloads/notes.txt",
+            "/Library/Caches/Yarn/v6/x", "/Library/Caches/org.swift.swiftpm/manifests/x",
+            "/.gradle/caches/modules-2/x",
+            "/Library/Developer/Xcode/DerivedData/App-abc/x",
+            "/Library/Developer/Xcode/iOS DeviceSupport/18.0/x", "/Library/Logs/App/log",
+            "/Downloads/App.dmg", "/Downloads/notes.txt",
         ] {
             try makeFile(home + path, bytes: 4_096, sparse: false)
         }
@@ -86,8 +89,10 @@ struct StorageManagerTests {
             })
 
         #expect(names[.appCaches] == ["com.example.app"])
-        #expect(names[.packageCaches] == ["package"])
+        #expect(names[.packageCaches] == ["manifests", "modules-2", "package", "v6"])
         #expect(names[.xcodeBuilds] == ["App-abc"])
+        #expect(names[.deviceSupport] == ["18.0"])
+        #expect(names[.logs] == ["App"])
         #expect(names[.installers] == ["App.dmg"])
     }
 
@@ -108,6 +113,13 @@ struct StorageManagerTests {
         #expect(!allowed(builds + "/link"))
         #expect(!allowed(builds + "/gone"))
         #expect(!allowed(home + "/Documents/thesis.pages"))
+        // Folders with a space or below a hidden folder are allowed like any other.
+        try makeFile(home + "/Library/Developer/Xcode/iOS DeviceSupport/18.0/x", bytes: 1)
+        try makeFile(home + "/.gradle/caches/modules-2/x", bytes: 1)
+        let support = URL(filePath: home + "/Library/Developer/Xcode/iOS DeviceSupport/18.0")
+        #expect(Cleanup.isAllowed(support, kind: .deviceSupport, home: home))
+        let packages = URL(filePath: home + "/.gradle/caches/modules-2")
+        #expect(Cleanup.isAllowed(packages, kind: .packageCaches, home: home))
     }
 
     @Test("A stored scan comes back as it was")

@@ -33,24 +33,42 @@ import Observation
     /// Measures the home folder and what can be cleaned up again; does nothing in demo mode or
     /// while a scan runs.
     func rescan() {
-        guard !isDemo, !isScanning else { return }
-        isScanning = true
+        guard !isDemo, startHomeScan() else { return }
         Task { await cleaner.scan() }
-        Task { await scanHome() }
     }
 
-    /// After a clean-up: free space at once, everything else with a new scan.
-    func cleanedUp() {
+    /// After a clean-up, which measures its own page again: free space at once, and the folders
+    /// again only when space was freed. Moving items to the Trash or back leaves the folder sizes
+    /// as they were until the next walk; files it moved leave Large Files and Duplicates now.
+    func cleanedUp(freedSpace: Bool) {
         guard !isDemo else { return }
+        if freedSpace { startHomeScan() }
         let home = NSHomeDirectory()
+        let moved = cleaner.moved.map(\.original.path)
+        let movedFolders = moved.map { item in item + "/" }
+        // lean: every big file against every moved item, once per click; a set of folders would
+        // be faster if clean-ups ever move many thousands of items.
+        let isMoved = { (file: FileInfo) in
+            moved.contains(file.path) || movedFolders.contains(where: file.path.hasPrefix)
+        }
         Task {
             let volume = await Task.detached { Volume(path: home) }.value
             // Read after the wait: a scan may have finished meanwhile.
             if let shown = scan {
-                scan = Scan(root: shown.root, files: shown.files, volume: volume)
+                let files = shown.files.filter { file in !isMoved(file) }
+                scan = Scan(root: shown.root, files: files, volume: volume)
             }
-            rescan()
+            duplicates = duplicates?.map { group in group.filter { file in !isMoved(file) } }
+                .filter { group in group.count > 1 }
         }
+    }
+
+    /// Starts a walk of the home folder; false while one runs.
+    @discardableResult private func startHomeScan() -> Bool {
+        guard !isScanning else { return false }
+        isScanning = true
+        Task { await scanHome() }
+        return true
     }
 
     private func showLastScan() async {
