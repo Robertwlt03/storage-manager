@@ -1,13 +1,15 @@
 # Runs every check of storage-manager on a Mac with check-pipeline: build, tests, format,
-# SwiftLint and the rest, and makes sure the README's pictures match their descriptions.
+# SwiftLint and the rest, and makes sure the README's pictures match their descriptions. A tag
+# vX.Y.Z also publishes the disk image as a GitHub release, which the Homebrew tap installs.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 
-# The jobs only read the code; GitHub's token gets no right to change anything.
+# The jobs only read the code; only the release job may write, and only releases.
 permissions:
   contents: read
 
@@ -68,3 +70,44 @@ jobs:
           markdown-graphics pictures
           git status --porcelain -- assets/pictures
           test -z "$(git status --porcelain -- assets/pictures)"
+
+  release:
+    name: Release
+    needs: [checks, pictures]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: xcode-27
+    timeout-minutes: 20
+    permissions:
+      contents: write  # to create the release and attach the disk image
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      # Pinned to the commit of v0.1.0, not the tag: this job may write releases.
+      - name: Install swift-app-bundler
+        run: python -m pip install "git+https://github.com/Robertwlt03/swift-app-bundler@255676c046240def09d5387906665c6ac0ba2b2f"
+      # Signed ad hoc: without Apple's notarization users allow the app once in System Settings.
+      - name: Disk image
+        env:
+          SIGN_IDENTITY: "-"
+        run: swift-app-bundler release
+      # The notes are the tag's section of CHANGELOG.md: from its heading to the next heading,
+      # the version links or the footer. No section, no release.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" Info.plist)
+          test "v$version" = "$TAG"  # the app must say the version its tag names
+          notes="$RUNNER_TEMP/notes.md"
+          awk -v heading="## [${TAG#v}]" \
+            'index($0, heading) == 1 { found = 1; next }
+             found && /^(## \[|\[[0-9]|<p)/ { exit }
+             found' \
+            CHANGELOG.md > "$notes"
+          test -s "$notes"
+          gh release create "$TAG" dist/Storage-Manager.dmg --title "$TAG" --notes-file "$notes"

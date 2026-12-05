@@ -24,19 +24,17 @@ The app speaks English and German and follows the language of your Mac.
 
 ## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
 
-macOS 27 and Xcode 27 as the toolchain. Install [swift-app-bundler](https://github.com/Robertwlt03/swift-app-bundler),
-then build the app in this folder:
+macOS 27 and [Homebrew](https://brew.sh):
 
 ```bash
-pip install git+https://github.com/Robertwlt03/swift-app-bundler@v0.1.0
+brew install --cask robertwlt03/tap/storage-manager
 ```
 
-```bash
-swift-app-bundler build --install
-```
+`brew upgrade --cask storage-manager` updates the app, `brew uninstall --cask storage-manager`
+removes it, and `--zap` also removes the stored last scan.
 
-The app lands in `~/Applications`. Without a signing identity of your own it is signed ad hoc, and macOS asks again
-for access to protected folders after each build; `swift-app-bundler identity` creates one once.
+The app is signed ad hoc, not notarized by Apple, so macOS blocks its first start after each
+install or update once: click Open Anyway in System Settings › Privacy & Security.
 
 ## <img src="assets/icons/use.svg" height="33" align="absmiddle" alt="">Use
 
@@ -47,7 +45,7 @@ Finder.
 Two launch arguments help with screenshots and testing:
 
 ```bash
-open "Storage Manager.app" --args -demo YES -pane folders
+open -a "Storage Manager" --args -demo YES -pane folders
 ```
 
 `-demo YES` shows made-up data and reads nothing from the disk; `-pane` opens `overview`, `folders`, `largeFiles` or
@@ -69,7 +67,22 @@ open "Storage Manager.app" --args -demo YES -pane folders
 
 ## <img src="assets/icons/contribute.svg" height="33" align="absmiddle" alt="">Contribute
 
-Issues and pull requests are welcome. The tests build small trees in a temporary folder and never touch your files:
+Issues and pull requests are welcome. To build the app yourself, with Xcode 27 as the
+toolchain, install [swift-app-bundler](https://github.com/Robertwlt03/swift-app-bundler) and
+build in this folder; the app lands in `~/Applications`:
+
+```bash
+pip install git+https://github.com/Robertwlt03/swift-app-bundler@v0.1.0
+```
+
+```bash
+swift-app-bundler build --install
+```
+
+Without a signing identity of your own the build is signed ad hoc, and macOS asks again for
+access to protected folders after each build; `swift-app-bundler identity` creates one once.
+
+The tests build small trees in a temporary folder and never touch your files:
 
 ```bash
 swift test

@@ -54,7 +54,9 @@ Run `check-pipeline`; add a line to `CHANGELOG.md` for anything a user notices.
 
 - English everywhere; commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:` …).
 - Work on a branch and merge into `main` through a pull request with green CI.
-- A release is a tag `vX.Y.Z` that matches `CHANGELOG.md`.
+- A release is a tag `vX.Y.Z` that matches `CHANGELOG.md` and `Info.plist`; its CI job
+  publishes `Storage-Manager.dmg` as a GitHub release, and Robertwlt03/homebrew-tap moves its
+  cask to it within a day (or at once with that repo's workflow run by hand).
 
 <p align="center">
   <img src="assets/banner-claude-footer.svg" alt="storage-manager, built with Claude Code" width="480">
