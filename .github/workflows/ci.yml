@@ -86,9 +86,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.14"
-      # Pinned to the commit of v0.1.0, not the tag: this job may write releases.
+      # Pinned to the commit of v0.1.1, not the tag: this job may write releases.
       - name: Install swift-app-bundler
-        run: python -m pip install "git+https://github.com/Robertwlt03/swift-app-bundler@255676c046240def09d5387906665c6ac0ba2b2f"
+        run: python -m pip install "git+https://github.com/Robertwlt03/swift-app-bundler@36e64a2f86cd3a4bf4f0d2cab4d0ec203aa1584a"
       # Signed ad hoc: without Apple's notarization users allow the app once in System Settings.
       - name: Disk image
         env:
