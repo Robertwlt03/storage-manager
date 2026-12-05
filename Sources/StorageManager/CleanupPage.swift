@@ -9,8 +9,8 @@ struct CleanupPage: View {
     }
 
     let cleaner: Cleaner
-    /// Measures again after anything changed on disk.
-    let cleanedUp: () -> Void
+    /// Measures again after anything changed on disk; true when it freed space.
+    let cleanedUp: (_ freedSpace: Bool) -> Void
     @State private var picked = Set(CleanupKind.allCases.filter(\.isPreselected))
     @State private var question: Question?
 
@@ -70,7 +70,7 @@ struct CleanupPage: View {
         HStack {
             Spacer()
             Button("cleanup.moveToTrash \(byteText(bytes))") {
-                run { await cleaner.moveToTrash(picked) }
+                run(freedSpace: false) { await cleaner.moveToTrash(picked) }
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
@@ -80,7 +80,7 @@ struct CleanupPage: View {
 
     private var result: some View {
         LabeledContent {
-            Button("cleanup.putBack") { run { await cleaner.putBack() } }
+            Button("cleanup.putBack") { run(freedSpace: false) { await cleaner.putBack() } }
         } label: {
             Label("cleanup.moved \(byteText(cleaner.movedBytes))", systemImage: "trash")
             Text("cleanup.freeAfterEmptying")
@@ -108,10 +108,12 @@ struct CleanupPage: View {
     @ViewBuilder private func answer(_ question: Question) -> some View {
         switch question {
         case .emptyTrash:
-            Button("cleanup.emptyTrash", role: .destructive) { run { await cleaner.emptyTrash() } }
+            Button("cleanup.emptyTrash", role: .destructive) {
+                run(freedSpace: true) { await cleaner.emptyTrash() }
+            }
         case .deleteSimulators:
             Button("cleanup.remove", role: .destructive) {
-                run { await cleaner.deleteSimulators() }
+                run(freedSpace: true) { await cleaner.deleteSimulators() }
             }
         }
     }
@@ -120,10 +122,10 @@ struct CleanupPage: View {
         if isPicked { picked.insert(kind) } else { picked.remove(kind) }
     }
 
-    private func run(_ action: @escaping () async -> Void) {
+    private func run(freedSpace: Bool, _ action: @escaping () async -> Void) {
         Task {
             await action()
-            cleanedUp()
+            cleanedUp(freedSpace)
         }
     }
 
@@ -131,7 +133,9 @@ struct CleanupPage: View {
         switch kind {
         case .appCaches: "archivebox.fill"
         case .xcodeBuilds: "hammer.fill"
+        case .deviceSupport: "cable.connector"
         case .packageCaches: "shippingbox.fill"
+        case .logs: "doc.text.fill"
         case .installers: "arrow.down.circle.fill"
         }
     }
@@ -140,7 +144,9 @@ struct CleanupPage: View {
         switch kind {
         case .appCaches: .purple
         case .xcodeBuilds: .blue
+        case .deviceSupport: .teal
         case .packageCaches: .brown
+        case .logs: .green
         case .installers: .orange
         }
     }

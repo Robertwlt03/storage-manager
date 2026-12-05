@@ -20,7 +20,9 @@ enum Demo {
     static let cleanups = [
         Cleanable(kind: .appCaches, items: [], bytes: 3 * gigabyte),
         Cleanable(kind: .xcodeBuilds, items: [], bytes: 9 * gigabyte),
+        Cleanable(kind: .deviceSupport, items: [], bytes: 5 * gigabyte),
         Cleanable(kind: .packageCaches, items: [], bytes: 2 * gigabyte),
+        Cleanable(kind: .logs, items: [], bytes: gigabyte),
         Cleanable(kind: .installers, items: [], bytes: 3 * gigabyte),
     ]
     static let simulators = UnavailableSimulators(count: 4, bytes: 6 * gigabyte)
